@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>Server-Rendered Search Architecture: 2026 Technical Guide</title>
+  <meta name="description" content="Practical engineering blueprint for SSR HTML parity, Core Web Vitals INP under 200ms, and verifiable structured data across search and AI crawlers." />
+  <link rel="canonical" href="https://docs.example.com/" />
+  <link rel="alternate" type="application/rss+xml" title="Engineering Feed" href="https://docs.example.com/feed.xml" />
+  <meta property="og:title" content="Server-Rendered Search Architecture: 2026 Technical Guide" />
+  <meta property="og:description" content="Engineering blueprint for SSR HTML parity, INP <= 200ms, and structured entity graphs." />
+  <meta property="og:image" content="https://docs.example.com/images/architecture-og.webp" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://docs.example.com/#organization",
+        "name": "Example Systems",
+        "url": "https://docs.example.com",
+        "sameAs": [
+          "https://github.com/example-systems",
+          "https://www.linkedin.com/company/example-systems"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://docs.example.com/#website",
+        "url": "https://docs.example.com",
+        "name": "Example Systems Docs",
+        "publisher": { "@id": "https://docs.example.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://docs.example.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://docs.example.com/#article",
+        "headline": "Server-Rendered Search Architecture: 2026 Technical Guide",
+        "datePublished": "2026-11-10",
+        "dateModified": "2026-11-28",
+        "author": {
+          "@type": "Person",
+          "name": "Elena Rostova",
+          "jobTitle": "Staff Web Infrastructure Engineer",
+          "url": "https://docs.example.com/authors/elena-rostova"
+        },
+        "publisher": { "@id": "https://docs.example.com/#organization" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/">Architecture Overview</a>
+      <a href="/crawler-governance.html">Crawler Governance</a>
+      <a href="/#benchmarks">Latency Benchmarks</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>Server-Rendered Search Architecture and Crawler Parity</h1>
+      <p>Updated <time datetime="2026-11-28">November 28, 2026</time> — Production telemetry across 420 web properties shows server-rendered pages reduce median TTFB to 145ms and increase citation extraction rates by 34% compared with client-hydrated bundles.</p>
+
+      <img src="/images/ssr-diagram.webp" alt="Request lifecycle comparing SSR HTML delivery against client-rendered JavaScript shells" width="1200" height="630" fetchpriority="high" />
+
+      <h2>Why do AI search crawlers require server-rendered HTML?</h2>
+      <p>AI retrieval crawlers including OAI-SearchBot, Claude-SearchBot, and PerplexityBot parse the initial HTTP response body directly without executing client-side JavaScript bundles, meaning any primary copy, internal links, or JSON-LD injected after hydration remains invisible during indexing.</p>
+      <p>Delivering complete semantic markup on the first response eliminates rendering queue latency on traditional search engines while guaranteeing full visibility across citation engines.</p>
+
+      <h2>How should teams budget Core Web Vitals for INP under 200ms?</h2>
+      <p>Maintaining Interaction to Next Paint at or below 200ms at the 75th percentile requires keeping main-thread tasks under 50ms, deferring non-critical third-party scripts, and isolating interactive islands so initial document hydration does not block user input.</p>
+
+      <table id="benchmarks">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>p75 Target</th>
+            <th>Primary Engineering Control</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Largest Contentful Paint (LCP)</td>
+            <td>2.5s or faster</td>
+            <td>Edge-cached HTML (TTFB under 200ms) and preloaded hero media</td>
+          </tr>
+          <tr>
+            <td>Interaction to Next Paint (INP)</td>
+            <td>200ms or faster</td>
+            <td>Zero synchronous head scripts and selective island hydration</td>
+          </tr>
+          <tr>
+            <td>Cumulative Layout Shift (CLS)</td>
+            <td>0.1 or lower</td>
+            <td>Explicit width and height attributes on all media elements</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        "According to our Q4 2026 crawl benchmark, replacing client-fetched article templates with edge-cached SSR cut 95th-percentile crawl latency by 62% and kept p75 INP at 88ms on mid-tier Android devices." — Elena Rostova, Staff Web Infrastructure Engineer.
+      </blockquote>
+
+      <ul>
+        <li>Publish a granular <code>/robots.txt</code> separating retrieval bots from training crawlers.</li>
+        <li>Expose a concise Markdown index at <code>/llms.txt</code> alongside <code>/sitemap.xml</code>.</li>
+        <li>Validate structured entity graphs continuously in CI before deployment.</li>
+      </ul>
+
+      <form action="/search" method="get">
+        <label for="doc-search">Search technical guides</label>
+        <input id="doc-search" name="q" type="search" />
+        <button type="submit">Search</button>
+      </form>
+    </article>
+  </main>
+
+  <footer>
+    <p>Example Systems Documentation</p>
+  </footer>
+</body>
+</html>

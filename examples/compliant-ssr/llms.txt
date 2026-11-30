@@ -1,0 +1,7 @@
+# Example Systems
+
+> Technical documentation and reference benchmarks for server-rendered web architecture.
+
+## Core Guides
+- [Architecture Overview](https://docs.example.com/): SSR HTML parity and Core Web Vitals budgets.
+- [Crawler Governance](https://docs.example.com/crawler-governance.html): RFC 9309 robots.txt and Markdown negotiation.

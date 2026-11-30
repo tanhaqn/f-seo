@@ -1,0 +1,60 @@
+{
+  "name": "f-seo",
+  "version": "1.0.0",
+  "description": "Zero-dependency technical SEO, GEO/AEO citation readiness, site-wide crawler, and MCP server.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mcp": "./scripts/mcp-server.mjs"
+  },
+  "bin": {
+    "f-seo": "./bin/f-seo.js",
+    "f-seo-mcp": "./scripts/mcp-server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/",
+    "skills/",
+    "agents/",
+    "rules/",
+    "assets/",
+    "templates/",
+    "plugin.json",
+    "mcp_config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test ./test/*.test.js",
+    "validate:plugin": "node ./scripts/validate-plugin.mjs",
+    "check": "npm run validate:plugin && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "crawler",
+    "mcp",
+    "mcp-server",
+    "antigravity-plugin",
+    "llms-txt",
+    "schema-org",
+    "indexnow",
+    "core-web-vitals"
+  ],
+  "license": "MIT",
+  "author": "TanHa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanhaqn/f-seo.git"
+  },
+  "homepage": "https://github.com/tanhaqn/f-seo#readme",
+  "bugs": {
+    "url": "https://github.com/tanhaqn/f-seo/issues"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>RFC 9309 Crawler Governance and llms.txt Configuration</title>
+  <meta name="description" content="Configure granular robots.txt policies for search and AI citation crawlers while maintaining clean XML sitemaps and Markdown discovery endpoints." />
+  <link rel="canonical" href="https://docs.example.com/crawler-governance.html" />
+  <link rel="alternate" type="application/rss+xml" title="Engineering Feed" href="https://docs.example.com/feed.xml" />
+  <meta property="og:title" content="RFC 9309 Crawler Governance and llms.txt Configuration" />
+  <meta property="og:description" content="Granular robots.txt policies separating AI search citations from foundation model training." />
+  <meta property="og:image" content="https://docs.example.com/images/crawlers-og.webp" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://docs.example.com/#organization",
+        "name": "Example Systems",
+        "url": "https://docs.example.com",
+        "sameAs": ["https://github.com/example-systems"]
+      },
+      {
+        "@type": "Article",
+        "headline": "RFC 9309 Crawler Governance and llms.txt Configuration",
+        "datePublished": "2026-11-15",
+        "dateModified": "2026-11-28",
+        "author": {
+          "@type": "Person",
+          "name": "Marcus Chen",
+          "jobTitle": "Principal Search Engineer"
+        },
+        "publisher": { "@id": "https://docs.example.com/#organization" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/">Architecture Overview</a>
+      <a href="/crawler-governance.html">Crawler Governance</a>
+      <a href="/#policy-matrix">Bot Policy Matrix</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>RFC 9309 Crawler Governance for Search and AI Discovery</h1>
+      <p>Updated <time datetime="2026-11-28">November 28, 2026</time> — Log analysis across 180 documentation portals indicates 78% of accidental AI search drops stem from overly broad wildcard blocks in robots.txt or WAF bot challenges returning HTTP 403.</p>
+
+      <img src="/images/bot-tiers.webp" alt="Three-tier classification of search indexers, citation crawlers, and training crawlers" width="1200" height="630" fetchpriority="high" />
+
+      <h2>How do AI search crawlers differ from model training crawlers?</h2>
+      <p>Search and citation crawlers such as OAI-SearchBot, Claude-SearchBot, and PerplexityBot index live pages to display attributed links in user answers, whereas training crawlers like GPTBot and CCBot harvest text corpora for foundation model pre-training without driving referral clicks.</p>
+      <p>Separating these user-agent groups lets publishers protect proprietary datasets from bulk training while staying visible in conversational search results.</p>
+
+      <h2>When should a site serve negotiated Markdown with Vary: Accept?</h2>
+      <p>Serving clean Markdown when an agent sends Accept: text/markdown cuts payload size by roughly 75%, provided every negotiated route returns Vary: Accept so intermediate CDN caches never serve raw Markdown to standard web browsers.</p>
+
+      <table id="policy-matrix">
+        <thead>
+          <tr>
+            <th>Crawler Class</th>
+            <th>Representative User-Agents</th>
+            <th>Recommended Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Search &amp; Citation</td>
+            <td>Googlebot, Bingbot, OAI-SearchBot, PerplexityBot</td>
+            <td>Allow: / (200 OK without CAPTCHA)</td>
+          </tr>
+          <tr>
+            <td>Model Pre-training</td>
+            <td>GPTBot, ClaudeBot, Google-Extended, CCBot</td>
+            <td>Configurable per licensing policy</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        "According to RFC 9309 Section 2.2.2, specific user-agent groups override wildcard rules completely, so any custom block for OAI-SearchBot must explicitly re-declare private path exclusions." — Marcus Chen, Principal Search Engineer.
+      </blockquote>
+
+      <ul>
+        <li>Verify WAF rules do not present JavaScript challenges to verified search crawlers.</li>
+        <li>Keep <code>/sitemap.xml</code> limited to canonical HTTP 200 URLs.</li>
+      </ul>
+
+      <form action="/search" method="get">
+        <label for="gov-search">Filter crawler docs</label>
+        <input id="gov-search" name="q" type="search" />
+        <button type="submit">Filter</button>
+      </form>
+    </article>
+  </main>
+
+  <footer>
+    <p>Example Systems Documentation</p>
+  </footer>
+</body>
+</html>

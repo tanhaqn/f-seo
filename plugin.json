@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "f-seo",
+  "displayName": "F-SEO",
+  "version": "1.0.0",
+  "description": "Technical SEO, GEO/AEO citation readiness, site-wide link graph crawling, and Agent Markdown auditing toolkit.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this project's HTML output and metadata for Google Search and AI crawler readiness",
+    "Crawl the build directory for broken links, orphan pages, and duplicate titles",
+    "Generate production robots.txt, llms.txt, and JSON-LD entity schema for this site"
+  ],
+  "author": {
+    "name": "TanHa",
+    "url": "https://github.com/tanhaqn"
+  },
+  "homepage": "https://github.com/tanhaqn/f-seo",
+  "repository": "https://github.com/tanhaqn/f-seo",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "crawler",
+    "llms-txt",
+    "schema-org",
+    "core-web-vitals",
+    "indexnow"
+  ]
+}
