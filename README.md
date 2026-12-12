@@ -4,6 +4,10 @@ Zero-dependency technical SEO, AI search citation (GEO/AEO), and link-graph audi
 
 [Tiếng Việt](./docs/vi/README.md) · [Scoring Methodology](./docs/methodology.md) · [Next.js Templates](./templates/nextjs)
 
+## Check a page before deployment
+
+Open the [TanHa Studio HTML checker](https://tanhastudio.com/en/tools/seo-geo-checker/) and select a local HTML file or try the Bao Son sample. Review the canonical URL, robots directives and JSON-LD syntax, then export the findings as text. The checker processes the source in your browser. Use the f-seo CLI against the deployed URL to check the HTTP response and linked resources.
+
 ## Why `f-seo`?
 
 Traditional search crawlers (`Googlebot`, `Bingbot`) execute JavaScript via headless browser pipelines, whereas major AI retrieval crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) inspect raw initial server HTML without running client bundles. A client-rendered SPA can pass basic browser checks while remaining invisible to citation-driven search engines.

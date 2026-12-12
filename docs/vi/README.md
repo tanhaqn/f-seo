@@ -2,6 +2,10 @@
 
 Bộ công cụ kiểm toán SEO kỹ thuật, tối ưu trích dẫn công cụ AI (GEO/AEO), quét đồ thị liên kết toàn trang và máy chủ MCP không phụ thuộc thư viện ngoài (Zero-dependency Node.js 20+).
 
+## Kiểm tra một trang trước khi triển khai
+
+Mở [công cụ kiểm tra HTML của TanHa Studio](https://tanhastudio.com/cong-cu/kiem-tra-seo-geo/), chọn tệp HTML trên máy hoặc thử mẫu Bảo Sơn. Xem lại canonical, chỉ thị robots và cú pháp JSON-LD rồi tải báo cáo văn bản. Trình duyệt xử lý mã nguồn ngay trên máy. Sau khi triển khai, chạy f-seo CLI trên URL công khai để kiểm tra phản hồi HTTP và tài nguyên liên kết.
+
 ## Cài Đặt & Tích Hợp
 
 ### 1. Cài đặt làm Antigravity Plugin
