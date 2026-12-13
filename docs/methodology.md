@@ -12,6 +12,12 @@
 | **4. Generative & AI (GEO/AIO)** | `25` | Quantitative metric density in the opening 30% of the document, document-wide statistical backing, quotations/source attributions, valid JSON-LD `@graph` with `sameAs` and authorship/entity typing, 90-day modification recency |
 | **5. Experience & Agents (SXO/AXO)** | `15` | Mobile viewport, explicit image dimensions (CLS), hero image LCP priority (`fetchpriority="high"` without `loading="lazy"`), zero synchronous `<head>` scripts (INP/LCP), HTML5 landmarks (`<main>`, `<header>`), native `<button>`/`<form>`/`SearchAction` affordances |
 
+## Verify a finding on a bilingual site
+
+Take a pair of translated pages and record their final URLs after redirects. Check that each page points to itself as canonical and that the two language links point back to each other. A language switcher that works in the browser can still mask a canonical pointing both versions at the same URL.
+
+For a concrete example, compare the [English checklist](https://tanhastudio.com/en/guides/seo-geo-aeo-website-checklist/) and [Vietnamese checklist](https://tanhastudio.com/huong-dan/chuan-seo-geo-aeo-website/) from TanHa Studio. Save the HTML for each language and compare the canonical and alternate links with the URLs in the crawl report. If they disagree, record the final response URL and the exact link tag before changing the template.
+
 ## Key Technical Rationale
 
 ### 1. Static HTML Parity vs. Client-Side Rendering
